@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<title>Australia Builds Again</title>
+<style>
+  :root{
+    --ground:#E9E2D2; --surface:#F3EEE1; --surface-2:#E2D9C4;
+    --ink:#1A1712; --ink-soft:#4C4336; --line:#C9BCA1;
+    --ochre:#B8431A; --ochre-ink:#8E3110; --gold:#D99B16;
+    --sky:#2C6AA6; --euc:#2C6A54;
+    --band-bg:#1A1712; --band-fg:#EDE7D8; --band-line:rgba(255,255,255,.18);
+    --font-display:"Arial Narrow","Helvetica Neue",Helvetica,Impact,sans-serif;
+    --font-body:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    --font-mono:ui-monospace,"SF Mono","Roboto Mono",Menlo,Consolas,monospace;
+    --wrap:1140px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#14110C; --surface:#1E1911; --surface-2:#2A2316;
+      --ink:#EEE5D1; --ink-soft:#AC9D82; --line:#3A3223;
+      --ochre:#E25C24; --ochre-ink:#F0875A; --gold:#F1BC39;
+      --sky:#4F93D6; --euc:#49A07E;
+      --band-bg:#2A2316; --band-fg:#EEE5D1; --band-line:#463C29;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#14110C; --surface:#1E1911; --surface-2:#2A2316;
+    --ink:#EEE5D1; --ink-soft:#AC9D82; --line:#3A3223;
+    --ochre:#E25C24; --ochre-ink:#F0875A; --gold:#F1BC39;
+    --sky:#4F93D6; --euc:#49A07E;
+    --band-bg:#2A2316; --band-fg:#EEE5D1; --band-line:#463C29;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--ground); color:var(--ink);
+    font-family:var(--font-body); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--wrap); margin:0 auto; padding:0 24px;}
+  .mono{font-family:var(--font-mono);}
+
+  h1,h2,h3{font-family:var(--font-display); font-weight:700;
+    text-transform:uppercase; line-height:0.92; text-wrap:balance; margin:0;}
+
+  .eyebrow{font-family:var(--font-mono); font-size:.72rem; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--ochre); font-weight:600;}
+
+  a{color:var(--ochre-ink);}
+  :focus-visible{outline:2.5px solid var(--ochre); outline-offset:3px;}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative; overflow:hidden; border-bottom:3px solid var(--ink);
+    padding:clamp(56px,11vw,128px) 0 clamp(40px,7vw,80px);}
+  .hero .survey{position:absolute; inset:0; width:100%; height:100%;
+    z-index:0; opacity:.5; pointer-events:none;}
+  .hero .survey line{stroke:var(--line); stroke-width:1;}
+  .hero .survey .draw{stroke:var(--ochre); stroke-width:2; opacity:.65;
+    stroke-dasharray:1600; stroke-dashoffset:1600; animation:draw 2.6s ease forwards .2s;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .hero .inner{position:relative; z-index:1;}
+  .hero h1{font-size:clamp(3.2rem,13vw,10rem); letter-spacing:-.01em;}
+  .hero h1 .again{color:var(--ochre); display:block;}
+  .kicker{font-family:var(--font-mono); font-size:.8rem; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--ink-soft); margin-bottom:22px;}
+  .lede{max-width:42ch; font-size:clamp(1.05rem,2.2vw,1.4rem); margin:26px 0 0;
+    color:var(--ink);}
+  .lede b{color:var(--ochre-ink);}
+  .scrollcue{margin-top:40px; font-family:var(--font-mono); font-size:.72rem;
+    letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft);
+    display:inline-flex; align-items:center; gap:10px;}
+  .scrollcue::before{content:""; width:34px; height:2px; background:var(--ochre);}
+
+  /* ---------- PRECEDENT ---------- */
+  .precedent{background:var(--band-bg); color:var(--band-fg); padding:clamp(40px,6vw,72px) 0;}
+  .precedent .eyebrow{color:var(--gold);}
+  .precedent h2{font-size:clamp(1.8rem,5vw,3.4rem); margin:14px 0 8px; color:inherit;}
+  .precedent p{max-width:60ch; color:inherit; opacity:.9;}
+  .precedent p b{color:var(--gold);}
+  .precedent .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:20px; margin-top:34px; border-top:1px solid var(--band-line); padding-top:28px;}
+  .stat .num{font-family:var(--font-display); font-size:clamp(2.2rem,5vw,3.2rem);
+    line-height:1; color:var(--gold); font-variant-numeric:tabular-nums;}
+  .stat .lab{font-family:var(--font-mono); font-size:.72rem; letter-spacing:.12em;
+    text-transform:uppercase; margin-top:8px; opacity:.85;}
+
+  /* ---------- PLATES ---------- */
+  .plates{padding:clamp(40px,7vw,90px) 0;}
+  .plate{padding:clamp(40px,6vw,76px) 0; border-bottom:1px solid var(--line);}
+  .plate-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,64px);
+    align-items:center;}
+  .plate:nth-child(even) .viz{order:2;}
+  .plate .meta{display:flex; align-items:baseline; gap:14px; margin-bottom:18px;
+    border-bottom:2px solid var(--ochre); padding-bottom:10px;}
+  .plate .pno{font-family:var(--font-display); font-size:clamp(2.4rem,6vw,4rem);
+    color:var(--ochre); line-height:.8;}
+  .plate .tag{font-family:var(--font-mono); font-size:.72rem; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--ink-soft);}
+  .plate h2{font-size:clamp(2rem,6vw,4rem); margin:0 0 6px; letter-spacing:-.005em;}
+  .dream{font-family:var(--font-display); text-transform:uppercase; font-weight:700;
+    font-size:clamp(1rem,2.6vw,1.5rem); color:var(--ochre-ink); letter-spacing:.01em;
+    line-height:1.05; margin:0 0 20px;}
+  .plate p.body{font-size:1.02rem; color:var(--ink); max-width:56ch;}
+
+  .specs{list-style:none; margin:24px 0 0; padding:18px 0 0; border-top:1px dashed var(--line);
+    display:grid; grid-template-columns:repeat(2,1fr); gap:14px 22px;}
+  .specs li{font-family:var(--font-mono); font-size:.82rem; display:flex; flex-direction:column;}
+  .specs .v{font-family:var(--font-display); font-size:1.5rem; color:var(--ink);
+    letter-spacing:.01em; font-variant-numeric:tabular-nums;}
+  .specs .k{font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--ink-soft); margin-top:3px;}
+
+  .stamp{display:inline-block; margin-top:22px; font-family:var(--font-mono);
+    font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ochre);
+    border:1.5px solid var(--ochre); padding:5px 10px; transform:rotate(-1.4deg);}
+
+  /* viz panel */
+  .viz{position:relative; background:var(--surface); border:2px solid var(--ink);
+    aspect-ratio:4/3.2; display:flex; align-items:center; justify-content:center; padding:16px;}
+  .viz svg{width:100%; height:100%;}
+  .viz .cnr{position:absolute; top:8px; left:10px; font-family:var(--font-mono);
+    font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft);}
+  .viz .cnr.r{left:auto; right:10px;}
+  /* svg tokens */
+  .s-line{stroke:var(--ink); fill:none; stroke-width:2;}
+  .s-thin{stroke:var(--line); fill:none; stroke-width:1;}
+  .s-ochre{stroke:var(--ochre); fill:none; stroke-width:3;}
+  .s-gold-s{stroke:var(--gold); stroke-width:2;}
+  .s-ochre-f{fill:var(--ochre);}
+  .s-gold-f{fill:var(--gold);}
+  .s-sky{stroke:var(--sky); fill:none; stroke-width:3;}
+  .s-sky-f{fill:var(--sky); opacity:.85;}
+  .s-euc-f{fill:var(--euc);}
+  .s-ink-f{fill:var(--ink);}
+  .s-label{font-family:var(--font-mono); font-size:9px; letter-spacing:.08em;
+    fill:var(--ink-soft); text-transform:uppercase;}
+  .s-big{font-family:var(--font-display); fill:var(--ink); font-size:16px;
+    text-transform:uppercase;}
+
+  /* ---------- MANIFESTO ---------- */
+  .finale{background:#A63C16; color:#fff; padding:clamp(56px,9vw,110px) 0;
+    border-top:3px solid #14110C;}
+  .finale .eyebrow{color:#fff; opacity:.82;}
+  .finale h2{font-size:clamp(2.4rem,8vw,6rem); margin:14px 0; color:#fff;}
+  .finale p{max-width:54ch; font-size:clamp(1.05rem,2.2vw,1.35rem); color:#fff;}
+  .finale .big{font-family:var(--font-display); text-transform:uppercase; font-weight:700;
+    font-size:clamp(1.3rem,3.4vw,2.2rem); line-height:1.02; margin:30px 0 0;}
+
+  footer{background:var(--band-bg); color:var(--band-fg); padding:40px 0; font-family:var(--font-mono);
+    font-size:.74rem; letter-spacing:.06em;}
+  footer .note{opacity:.82; max-width:66ch; line-height:1.7;}
+
+  /* Progressive enhancement: content is visible by default; JS opts into the reveal. */
+  .js-reveal .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .js-reveal .reveal.in{opacity:1; transform:none;}
+
+  @media (max-width:760px){
+    .plate-grid{grid-template-columns:1fr;}
+    .plate:nth-child(even) .viz{order:0;}
+    .specs{grid-template-columns:1fr 1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero .survey .draw{animation:none; stroke-dashoffset:0;}
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+</style>
+
+<header class="hero">
+  <svg class="survey" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="0" y1="120" x2="1200" y2="60"/>
+    <line x1="0" y1="300" x2="1200" y2="360"/>
+    <line x1="0" y1="480" x2="1200" y2="520"/>
+    <line class="draw" x1="-20" y1="560" x2="1220" y2="90"/>
+    <line x1="200" y1="0" x2="240" y2="600"/>
+    <line x1="620" y1="0" x2="600" y2="600"/>
+    <line x1="980" y1="0" x2="1010" y2="600"/>
+  </svg>
+  <div class="wrap inner">
+    <div class="kicker">A National Survey Portfolio · Five Monumental What-Ifs</div>
+    <h1>Australia<span class="again">Builds Again</span></h1>
+    <p class="lede">We turned a river inland through the Alps. We drew a capital on empty sheep country and filled it with a parliament. Then we forgot how — and called the forgetting <b>“proper process.”</b> This is the remembering.</p>
+    <div class="scrollcue">Begin the survey ↓</div>
+  </div>
+</header>
+
+<section class="precedent">
+  <div class="wrap">
+    <div class="eyebrow">The Precedent · This Is Not Fantasy — It Already Happened</div>
+    <h2>We have done the impossible before.</h2>
+    <p>The Snowy Mountains Scheme: sixteen dams, seven power stations, 145&nbsp;km of tunnel bored through the mountains to turn the Snowy River inland. A hundred thousand workers, two-thirds of them migrants from thirty countries, over twenty-five years — built by a free democracy with a free press and open courts the whole way through. Canberra was a paddock; we drew a city on it. <b>We did not lose the capacity to build. We mislaid it.</b></p>
+    <div class="stats">
+      <div class="stat"><div class="num">25 yrs</div><div class="lab">Snowy Scheme · 1949–1974</div></div>
+      <div class="stat"><div class="num">16</div><div class="lab">Major dams</div></div>
+      <div class="stat"><div class="num">100k</div><div class="lab">Workers · 30+ nations</div></div>
+      <div class="stat"><div class="num">1</div><div class="lab">Capital city, from nothing</div></div>
+    </div>
+  </div>
+</section>
+
+<main class="plates">
+  <div class="wrap">
+
+    <!-- PLATE I -->
+    <article class="plate reveal">
+      <div class="meta"><span class="pno">I</span><span class="tag">Plate I / Transport & Settlement / The Corridor</span></div>
+      <div class="plate-grid">
+        <div class="text">
+          <h2>The Spine</h2>
+          <p class="dream">A bullet down the Hume, and eight new cities hung off its stations.</p>
+          <p class="body">Board at Central. Three hundred and fifty kilometres an hour through the Southern Tablelands, and you step onto Collins Street before a flight would have cleared security. But the train is the small idea. The big idea is what grows beside it: eight new cities strung along the line like beads, each one raised from a paddock around its own station — Wagga a metropolis, Gundagai with a skyline, two million affordable homes where there was grazing land. The rail pays for itself the way the Very Fast Train pitch said it would in 1987: you capture the land value the line itself creates. We stop cramming the coast. We colonise the inland corridor on purpose.</p>
+          <ul class="specs">
+            <li><span class="v">850 km</span><span class="k">Sydney–Canberra–Melbourne</span></li>
+            <li><span class="v">2 h 45</span><span class="k">End to end · 350 km/h</span></li>
+            <li><span class="v">8 cities</span><span class="k">Built along the line</span></li>
+            <li><span class="v">2 million</span><span class="k">New homes, 40 years</span></li>
+          </ul>
+          <span class="stamp">Vision · Uncosted · A Dream to Want</span>
+        </div>
+        <div class="viz" aria-label="Route map of a high-speed line with new cities from Sydney to Melbourne">
+          <span class="cnr">Fig. I — The Corridor</span><span class="cnr r">Scale ≈ 850 km</span>
+          <svg viewBox="0 0 300 300" role="img">
+            <line class="s-thin" x1="60" y1="20" x2="60" y2="280"/>
+            <path class="s-ochre" d="M60 34 L60 276" stroke-linecap="round"/>
+            <g>
+              <circle class="s-ochre-f" cx="60" cy="40" r="7"/><text class="s-big" x="78" y="45">Sydney</text>
+              <circle class="s-ink-f" cx="60" cy="98" r="5"/><text class="s-label" x="78" y="101">Canberra · gov</text>
+              <circle class="s-gold-f" cx="60" cy="150" r="6"/><text class="s-label" x="78" y="153">★ Wagga — new million</text>
+              <circle class="s-gold-f" cx="60" cy="200" r="6"/><text class="s-label" x="78" y="203">★ Albury — new city</text>
+              <circle class="s-ochre-f" cx="60" cy="270" r="7"/><text class="s-big" x="78" y="275">Melbourne</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- PLATE II -->
+    <article class="plate reveal">
+      <div class="meta"><span class="pno">II</span><span class="tag">Plate II / Water & Climate / The Centre</span></div>
+      <div class="plate-grid">
+        <div class="viz" aria-label="Map of Australia with monsoon water diverted inland to a permanent sea at Lake Eyre">
+          <span class="cnr">Fig. II — The Inland Sea</span><span class="cnr r">Kati Thanda</span>
+          <svg viewBox="0 0 300 300" role="img">
+            <path class="s-line" d="M70 70 L150 58 L205 66 L238 92 L244 150 L214 210 L168 242 L120 236 L86 250 L66 210 L58 150 L60 104 Z"/>
+            <path class="s-sky" d="M150 58 C150 96 150 110 160 140" stroke-dasharray="5 5"/>
+            <path class="s-sky" d="M205 66 C200 104 185 120 172 150" stroke-dasharray="5 5"/>
+            <polygon class="s-sky-f" points="150,150 178,160 172,188 146,196 128,176 132,156"/>
+            <path class="s-euc-f" d="M132 140 q24 -16 54 8 q-6 26 -26 40 q-30 4 -42 -18 q4 -20 14 -30 Z" opacity=".55"/>
+            <text class="s-label" x="120" y="180" style="fill:#fff">SEA</text>
+            <text class="s-label" x="150" y="44">monsoon flood ↓ diverted</text>
+            <text class="s-label" x="196" y="232">green crescent</text>
+          </svg>
+        </div>
+        <div class="text">
+          <h2>The Inland Sea</h2>
+          <p class="dream">Send the wet season south. Fill the dead heart. Grow a coastline.</p>
+          <p class="body">Every wet season, the tropical north floods and the water vanishes uselessly into the Gulf. The old dreamers — Bradfield, 1938 — wanted to turn it around and pour it inland. He was probably wrong on the hydrology. So do it right, for the climate age: capture the monsoon flood, grade it south through the Channel Country, green a crescent of new farmland across the outback, and let Lake Eyre — which fills to a shining sea once a generation — stay filled. A permanent inland sea at the centre of the driest continent. A new coast. A new weather. The oldest Australian dream, the inland sea the explorers died looking for, engineered at last.</p>
+          <ul class="specs">
+            <li><span class="v">Wet→Dry</span><span class="k">Monsoon flood, redirected</span></li>
+            <li><span class="v">Permanent</span><span class="k">Lake Eyre, kept full</span></li>
+            <li><span class="v">A coast</span><span class="k">In the dead centre</span></li>
+            <li><span class="v">New farmland</span><span class="k">A green crescent</span></li>
+          </ul>
+          <span class="stamp">Wildest · Hydrology Pending · Dream Boldly</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- PLATE III -->
+    <article class="plate reveal">
+      <div class="meta"><span class="pno">III</span><span class="tag">Plate III / Energy & Industry / The Forge</span></div>
+      <div class="plate-grid">
+        <div class="text">
+          <h2>The Sun Forge</h2>
+          <p class="dream">Stop shipping Xi the rock. Make the steel here, with sunlight.</p>
+          <p class="body">Right now we dig iron ore out of the Pilbara, ship it to Hebei, and buy it back as a fridge. End it. The Pilbara has the most reliable sun on Earth — so carpet it: the largest solar array ever built, splitting water into green hydrogen, reducing the ore into steel at the mine-mouth without a gram of coking coal. The ore never leaves as a rock again. It leaves as a beam, a rail, a hull — green steel for the decarbonising world, stamped MADE IN AUSTRALIA. Whyalla relit. The value we’ve shipped overseas for a century, kept and forged at home. The Saudi Arabia of sunlight becomes the foundry of the future.</p>
+          <ul class="specs">
+            <li><span class="v">50 GW+</span><span class="k">Pilbara solar array</span></li>
+            <li><span class="v">Green H₂</span><span class="k">Coal-free reduction</span></li>
+            <li><span class="v">Steel, not ore</span><span class="k">Keep the value</span></li>
+            <li><span class="v">Whyalla</span><span class="k">Furnaces relit</span></li>
+          </ul>
+          <span class="stamp">Vision · Half-Real Already · Build It Bigger</span>
+        </div>
+        <div class="viz" aria-label="Flow diagram from sun to hydrogen to ore to steel to ship">
+          <span class="cnr">Fig. III — Sun to Steel</span><span class="cnr r">Pilbara</span>
+          <svg viewBox="0 0 300 300" role="img">
+            <circle class="s-gold-f" cx="50" cy="70" r="20"/>
+            <g class="s-gold-s">
+              <line x1="50" y1="38" x2="50" y2="26"/><line x1="50" y1="102" x2="50" y2="114"/>
+              <line x1="18" y1="70" x2="6" y2="70"/><line x1="82" y1="70" x2="94" y2="70"/>
+              <line x1="27" y1="47" x2="19" y2="39"/><line x1="73" y1="47" x2="81" y2="39"/>
+            </g>
+            <text class="s-label" x="26" y="122">sun</text>
+            <path class="s-ochre" d="M74 70 L118 70"/><text class="s-label" x="120" y="62">H₂</text>
+            <polygon class="s-ink-f" points="120,150 150,96 180,150"/>
+            <polygon class="s-ink-f" points="150,150 176,108 202,150" opacity=".7"/>
+            <text class="s-label" x="128" y="164">ore</text>
+            <path class="s-ochre" d="M150 168 L150 200"/>
+            <rect class="s-ochre-f" x="120" y="204" width="60" height="14"/>
+            <rect class="s-ochre-f" x="143" y="204" width="14" height="40"/>
+            <text class="s-label" x="126" y="258">green steel beam</text>
+            <path class="s-sky" d="M210 210 L250 210 L244 230 L216 230 Z"/>
+            <line class="s-sky" x1="230" y1="210" x2="230" y2="190"/>
+            <path class="s-ochre" d="M188 218 L208 218"/>
+            <text class="s-label" x="212" y="248">export</text>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- PLATE IV -->
+    <article class="plate reveal">
+      <div class="meta"><span class="pno">IV</span><span class="tag">Plate IV / Settlement / The City From Nothing</span></div>
+      <div class="plate-grid">
+        <div class="viz" aria-label="Radial plan of a new city built from nothing">
+          <span class="cnr">Fig. IV — A City From Nothing</span><span class="cnr r">pop. 1,000,000</span>
+          <svg viewBox="0 0 300 300" role="img">
+            <circle class="s-thin" cx="150" cy="150" r="120"/>
+            <circle class="s-thin" cx="150" cy="150" r="82"/>
+            <circle class="s-ochre" cx="150" cy="150" r="44"/>
+            <g class="s-thin">
+              <line x1="150" y1="30" x2="150" y2="270"/><line x1="30" y1="150" x2="270" y2="150"/>
+              <line x1="65" y1="65" x2="235" y2="235"/><line x1="235" y1="65" x2="65" y2="235"/>
+            </g>
+            <circle class="s-ochre-f" cx="150" cy="150" r="9"/>
+            <g class="s-euc-f" opacity=".6">
+              <path d="M150 150 L196 104 A65 65 0 0 1 214 150 Z"/>
+              <path d="M150 150 L104 196 A65 65 0 0 1 86 150 Z"/>
+            </g>
+            <circle class="s-gold-f" cx="150" cy="68" r="5"/><circle class="s-gold-f" cx="232" cy="150" r="5"/>
+            <circle class="s-gold-f" cx="150" cy="232" r="5"/><circle class="s-gold-f" cx="68" cy="150" r="5"/>
+            <text class="s-label" x="158" y="150">centre</text>
+            <text class="s-label" x="150" y="286" text-anchor="middle">15-minute rings · car-free core</text>
+          </svg>
+        </div>
+        <div class="text">
+          <h2>A City From Nothing</h2>
+          <p class="dream">Griffin drew Canberra on empty grass. Do it again, for this century.</p>
+          <p class="body">In 1912 an American architect won a competition to draw a capital on a sheep station, and Australia built it — geometry first, city after. We have not built a city on purpose since. So do it again, once, properly: a million-person city designed from the first line for the climate age. No car required to live in it. Water recycled to the last drop. Towers of mass timber and our own green steel. Thirty minutes by the Spine to Melbourne, rent a third of the coast. Not a suburb that sprawled by accident — a city that was a decision. The thing a confident country does: it draws the future and then it pours it.</p>
+          <ul class="specs">
+            <li><span class="v">1,000,000</span><span class="k">People · planned, not sprawled</span></li>
+            <li><span class="v">Car-free</span><span class="k">15-minute core</span></li>
+            <li><span class="v">Timber + steel</span><span class="k">Our own green steel</span></li>
+            <li><span class="v">On the Spine</span><span class="k">30 min to a capital</span></li>
+          </ul>
+          <span class="stamp">Vision · We Did This In 1912 · Do It Again</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- PLATE V -->
+    <article class="plate reveal">
+      <div class="meta"><span class="pno">V</span><span class="tag">Plate V / The Moonshot / The Last Crossing</span></div>
+      <div class="plate-grid">
+        <div class="text">
+          <h2>The Strait</h2>
+          <p class="dream">Join Tasmania to the continent. The longest crossing on Earth.</p>
+          <p class="body">One state is still an island from the rest. Bass Strait is shallow, brutal, and roughly as wide as the English Channel four times over — which is exactly why it belongs here, on the last page, as the pure moonshot. A fixed link across the strait: a chain of bridges hopping the islands of the eastern passage, a bored tunnel under the worst of the water, and Tasmania joined to the mainland at last. Drive to Hobart. Rail freight to Launceston. The longest marine crossing humanity has ever built, flying the flag that once bored 145 kilometres of tunnel through the Alps and thought nothing of it. Absurd? So was turning a river inside out.</p>
+          <ul class="specs">
+            <li><span class="v">~250 km</span><span class="k">Bridge + tunnel chain</span></li>
+            <li><span class="v">World’s longest</span><span class="k">Marine crossing, ever</span></li>
+            <li><span class="v">7th state</span><span class="k">Joined to the continent</span></li>
+            <li><span class="v">Drive it</span><span class="k">Mainland → Hobart</span></li>
+          </ul>
+          <span class="stamp">Purest Fantasy · Laugh, Then Look Again</span>
+        </div>
+        <div class="viz" aria-label="Cross-section of a bridge and tunnel crossing Bass Strait to Tasmania">
+          <span class="cnr">Fig. V — The Crossing</span><span class="cnr r">Bass Strait</span>
+          <svg viewBox="0 0 300 300" role="img">
+            <rect class="s-sky-f" x="0" y="150" width="300" height="110" opacity=".3"/>
+            <path class="s-ink-f" d="M0 150 L50 150 L56 130 L70 150 L0 150 Z"/>
+            <text class="s-label" x="10" y="145">Victoria</text>
+            <path class="s-ink-f" d="M300 150 L250 150 L244 128 L228 150 L300 150 Z"/>
+            <text class="s-label" x="236" y="145" text-anchor="end">Tasmania</text>
+            <polygon class="s-ink-f" points="150,150 158,136 166,150"/>
+            <text class="s-label" x="140" y="132">islet</text>
+            <path class="s-ochre" d="M60 140 Q110 110 150 140"/>
+            <path class="s-ochre" d="M150 140 Q195 112 242 140"/>
+            <line class="s-ochre" x1="60" y1="140" x2="60" y2="150"/>
+            <line class="s-ochre" x1="150" y1="140" x2="150" y2="150"/>
+            <line class="s-ochre" x1="242" y1="140" x2="242" y2="150"/>
+            <path class="s-gold-f" d="M0 210 L300 210 L300 214 L0 214 Z" opacity=".5"/>
+            <path class="s-thin" d="M70 214 Q150 250 230 214" stroke-dasharray="4 4"/>
+            <text class="s-label" x="150" y="246" text-anchor="middle">bored tunnel under the deep</text>
+            <text class="s-label" x="150" y="176" text-anchor="middle" style="fill:#fff">— sea —</text>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<section class="finale">
+  <div class="wrap">
+    <div class="eyebrow">The Point</div>
+    <h2>A nation is a thing that builds.</h2>
+    <p>We do not have to break ground tomorrow. The working group is not killed by a budget — it is killed by desire. A country that can still <em>picture</em> the fast train, the inland sea, the city drawn from nothing, is a country that has not yet agreed to manage its own decline.</p>
+    <p class="big">First you want it. Then you draw it. Then — and only a people who remember the Snowy will believe this — you pour it.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="note">A vision board, not a plan. Every figure here is a deliberately uncosted dream — the portfolio exists to make a nation <em>want</em> to build again, not to pass an appropriations bill. Real infrastructure needs real engineering, real consent, and one fair process done <em>once</em>. We were the country that built the Snowy Mountains Scheme, freely, in a single generation. We can be that country again.</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+    }, {threshold:0.14});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
